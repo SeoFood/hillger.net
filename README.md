@@ -7,7 +7,7 @@ Personal portfolio website for Marco Hillger, Senior Fullstack Developer with 17
 ## Tech Stack
 
 - **Framework**: Nuxt 4 (Vue 3, TypeScript)
-- **Package Manager**: bun
+- **Package Manager**: npm
 - **Styling**: Custom CSS Design System
 - **i18n**: German (default) / English
 - **Hosting**: Vercel (Static Generation)
@@ -16,16 +16,16 @@ Personal portfolio website for Marco Hillger, Senior Fullstack Developer with 17
 
 ```bash
 # Install dependencies
-bun install
+npm install
 
 # Start dev server (http://localhost:3000)
-bun dev
+npm run dev
 
 # Build for production
-bun build
+npm run build
 
 # Preview production build
-bun preview
+npm run preview
 ```
 
 ## Project Structure

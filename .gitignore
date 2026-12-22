@@ -27,7 +27,4 @@ logs
 .env.*
 !.env.example
 
-# Bun
-bun.lockb
-
 .vercel
