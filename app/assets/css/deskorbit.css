@@ -277,10 +277,6 @@ a.do-button:hover {
   background: rgba(66, 165, 245, 0.08);
 }
 
-.do-button--disabled {
-  cursor: default;
-}
-
 .do-hero__availability {
   margin-bottom: 1.5rem;
   color: var(--do-faint) !important;

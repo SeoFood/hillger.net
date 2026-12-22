@@ -1,7 +1,5 @@
 export const deskOrbitConfig = {
   appStoreId: '6798378728',
-  appStoreUrl: 'https://apps.apple.com/app/id6798378728',
-  appStoreAvailable: false,
   bundleId: 'com.seofood.DeskOrbit',
   contact: 'hello@typewhisper.com',
   accent: '#0078D7',
@@ -33,6 +31,14 @@ export function deskOrbitPath(language: DeskOrbitLanguage, page: DeskOrbitPage =
   return page === 'privacy' ? `${prefix}/privacy` : prefix
 }
 
+// English readers come from many storefronts, so that link stays country-neutral.
+const appStoreCountries: Partial<Record<DeskOrbitLanguage, string>> = { de: 'de', fr: 'fr', es: 'es', it: 'it' }
+
+export function deskOrbitAppStoreUrl(language: DeskOrbitLanguage) {
+  const country = appStoreCountries[language]
+  return `https://apps.apple.com/${country ? `${country}/` : ''}app/deskorbit/id${deskOrbitConfig.appStoreId}`
+}
+
 type Feature = {
   icon: string
   title: string
@@ -54,7 +60,7 @@ type ProductCopy = {
     eyebrow: string
     title: string
     lead: string
-    comingSoon: string
+    storeCta: string
     supportCta: string
     availability: string
     devices: string
@@ -112,7 +118,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
   de: {
     meta: {
       title: 'DeskOrbit – Smarte Schreibtischsteuerung für Apple-Geräte',
-      description: 'DeskOrbit steuert kompatible elektrische Sitz-Steh-Tische sicher von Mac, iPhone, iPad und Apple Watch. Demnächst im App Store.',
+      description: 'DeskOrbit steuert kompatible elektrische Sitz-Steh-Tische sicher von Mac, iPhone, iPad und Apple Watch. Jetzt kostenlos im App Store laden.',
     },
     nav: { features: 'Funktionen', pricing: 'Free & Pro', support: 'Support', privacy: 'Datenschutz' },
     languageLabel: 'Sprache wählen',
@@ -122,9 +128,9 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
       eyebrow: 'Smarte Schreibtischsteuerung',
       title: 'Dein Tisch. Auf all deinen Apple-Geräten.',
       lead: 'Aktuelle Höhe, sichere Bewegung und die richtige Position für jeden Teil deines Tages. DeskOrbit verbindet kompatible elektrische Sitz-Steh-Tische mit Mac, iPhone, iPad und Apple Watch.',
-      comingSoon: 'Demnächst im App Store',
+      storeCta: 'Im App Store laden',
       supportCta: 'Support ansehen',
-      availability: 'Kostenloser Download geplant · Pro Lifetime ohne Abo',
+      availability: 'Kostenloser Download · Pro Lifetime ohne Abo',
       devices: 'Für iPhone, iPad, Mac und Apple Watch',
       imageAlt: {
         mac: 'DeskOrbit-Steuerung auf dem Mac',
@@ -176,7 +182,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
     pricing: {
       eyebrow: 'Einfaches Produktmodell',
       title: 'Kostenlos anfangen. Pro einmal kaufen.',
-      intro: 'DeskOrbit ist als kostenloser Download geplant. Du kannst die Kernsteuerung dauerhaft kostenlos nutzen und alle Pro-Funktionen einmalig 14 Tage testen.',
+      intro: 'DeskOrbit ist ein kostenloser Download. Du kannst die Kernsteuerung dauerhaft kostenlos nutzen und alle Pro-Funktionen einmalig 14 Tage testen.',
       free: { name: 'Free', price: '0 €', items: ['Ein Tisch', 'Zwei benannte Positionen', 'Aktuelle Höhe, gehaltene Steuerung und Stop'] },
       pro: { name: 'DeskOrbit Pro Lifetime', price: '14,99 €*', badge: 'Einmaliger Kauf · kein Abo', items: ['Unbegrenzt viele Tische und Positionen', 'Automationen und intelligente Aktion', 'iCloud-Sync, Widgets, Systemaktionen und globale Mac-Hotkeys'] },
       featureLabel: 'Funktion',
@@ -189,8 +195,8 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
         { feature: 'Widgets, Live Activities und Systemaktionen', free: '–', pro: 'Enthalten' },
         { feature: 'Globale Hotkeys auf dem Mac', free: '–', pro: 'Enthalten' },
       ],
-      note: '* Geplanter deutscher Basispreis. Preise in anderen Regionen werden vom App Store festgelegt.',
-      family: 'Zum Start ist keine Familienfreigabe vorgesehen. Der Lifetime-Kauf ist ein nicht verbrauchbarer Kauf für denselben Apple Account.',
+      note: '* Preis im deutschen App Store. Preise in anderen Regionen werden vom App Store festgelegt.',
+      family: 'Die Familienfreigabe wird nicht unterstützt. Der Lifetime-Kauf ist ein nicht verbrauchbarer Kauf für denselben Apple Account.',
     },
     privacy: {
       eyebrow: 'Privat by design',
@@ -224,7 +230,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
   en: {
     meta: {
       title: 'DeskOrbit – Smart standing desk control for Apple devices',
-      description: 'DeskOrbit safely controls compatible electric sit-stand desks from Mac, iPhone, iPad and Apple Watch. Coming soon to the App Store.',
+      description: 'DeskOrbit safely controls compatible electric sit-stand desks from Mac, iPhone, iPad and Apple Watch. Free download on the App Store.',
     },
     nav: { features: 'Features', pricing: 'Free & Pro', support: 'Support', privacy: 'Privacy' },
     languageLabel: 'Choose language',
@@ -234,9 +240,9 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
       eyebrow: 'Smart standing desk control',
       title: 'Your desk. Across all your Apple devices.',
       lead: 'Live height, safe movement and the right position for every part of your day. DeskOrbit connects compatible electric sit-stand desks with Mac, iPhone, iPad and Apple Watch.',
-      comingSoon: 'Coming soon to the App Store',
+      storeCta: 'Download on the App Store',
       supportCta: 'View support',
-      availability: 'Free download planned · Pro Lifetime with no subscription',
+      availability: 'Free download · Pro Lifetime with no subscription',
       devices: 'For iPhone, iPad, Mac and Apple Watch',
       imageAlt: { mac: 'DeskOrbit controls on Mac', iphone: 'DeskOrbit controls on iPhone', ipad: 'DeskOrbit controls on iPad', watch: 'DeskOrbit controls on Apple Watch' },
     },
@@ -270,7 +276,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
     },
     pricing: {
       eyebrow: 'A simple product model', title: 'Start free. Buy Pro once.',
-      intro: 'DeskOrbit is planned as a free download. Keep using the core controls for free and unlock every Pro feature once for a 14-day trial.',
+      intro: 'DeskOrbit is a free download. Keep using the core controls for free and unlock every Pro feature once for a 14-day trial.',
       free: { name: 'Free', price: 'Free', items: ['One desk', 'Two named positions', 'Live height, held controls and Stop'] },
       pro: { name: 'DeskOrbit Pro Lifetime', price: '€14.99*', badge: 'One-time purchase · no subscription', items: ['Unlimited desks and positions', 'Automations and Smart action', 'iCloud sync, widgets, system actions and global Mac hotkeys'] },
       featureLabel: 'Feature',
@@ -280,8 +286,8 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
         { feature: 'Optional iCloud sync', free: '–', pro: 'Included' }, { feature: 'Widgets, Live Activities and system actions', free: '–', pro: 'Included' },
         { feature: 'Global hotkeys on Mac', free: '–', pro: 'Included' },
       ],
-      note: '* Planned German base price. The App Store sets prices in other regions.',
-      family: 'Family Sharing is not planned at launch. Lifetime is a non-consumable purchase for the same Apple Account.',
+      note: '* Price in the German App Store. The App Store sets prices in other regions.',
+      family: 'Family Sharing is not supported. Lifetime is a non-consumable purchase for the same Apple Account.',
     },
     privacy: {
       eyebrow: 'Private by design', title: 'Your desk data stays your data.',
@@ -307,13 +313,13 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
     footer: { product: 'Product', privacy: 'Privacy', support: 'Support', legal: 'Provider and rights holder' },
   },
   fr: {
-    meta: { title: 'DeskOrbit – Contrôle intelligent du bureau sur appareils Apple', description: 'DeskOrbit contrôle en toute sécurité les bureaux électriques assis-debout compatibles depuis Mac, iPhone, iPad et Apple Watch. Bientôt sur l’App Store.' },
+    meta: { title: 'DeskOrbit – Contrôle intelligent du bureau sur appareils Apple', description: 'DeskOrbit contrôle en toute sécurité les bureaux électriques assis-debout compatibles depuis Mac, iPhone, iPad et Apple Watch. Téléchargement gratuit sur l’App Store.' },
     nav: { features: 'Fonctions', pricing: 'Gratuit & Pro', support: 'Assistance', privacy: 'Confidentialité' },
     languageLabel: 'Choisir la langue', skipLabel: 'Aller au contenu', homeLabel: 'Accéder à l’accueil de hillger.net',
     hero: {
       eyebrow: 'Contrôle intelligent du bureau', title: 'Votre bureau. Sur tous vos appareils Apple.',
       lead: 'Hauteur en direct, mouvements sûrs et position adaptée à chaque moment de la journée. DeskOrbit relie les bureaux électriques assis-debout compatibles au Mac, à l’iPhone, à l’iPad et à l’Apple Watch.',
-      comingSoon: 'Bientôt sur l’App Store', supportCta: 'Voir l’assistance', availability: 'Téléchargement gratuit prévu · Pro à vie sans abonnement', devices: 'Pour iPhone, iPad, Mac et Apple Watch',
+      storeCta: 'Télécharger dans l’App Store', supportCta: 'Voir l’assistance', availability: 'Téléchargement gratuit · Pro à vie sans abonnement', devices: 'Pour iPhone, iPad, Mac et Apple Watch',
       imageAlt: { mac: 'Commandes DeskOrbit sur Mac', iphone: 'Commandes DeskOrbit sur iPhone', ipad: 'Commandes DeskOrbit sur iPad', watch: 'Commandes DeskOrbit sur Apple Watch' },
     },
     proof: ['Aucune publicité', 'Aucun compte DeskOrbit', 'Aucun suivi', 'Synchronisation iCloud facultative'],
@@ -339,7 +345,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
       note: 'Ne laissez jamais un bureau en mouvement sans surveillance.',
     },
     pricing: {
-      eyebrow: 'Un modèle simple', title: 'Commencez gratuitement. Achetez Pro une fois.', intro: 'DeskOrbit est prévu en téléchargement gratuit. Gardez les commandes essentielles gratuitement et essayez une fois toutes les fonctions Pro pendant 14 jours.',
+      eyebrow: 'Un modèle simple', title: 'Commencez gratuitement. Achetez Pro une fois.', intro: 'DeskOrbit se télécharge gratuitement. Gardez les commandes essentielles gratuitement et essayez une fois toutes les fonctions Pro pendant 14 jours.',
       free: { name: 'Gratuit', price: 'Gratuit', items: ['Un bureau', 'Deux positions nommées', 'Hauteur en direct, commandes maintenues et Stop'] },
       pro: { name: 'DeskOrbit Pro à vie', price: '14,99 €*', badge: 'Achat unique · sans abonnement', items: ['Bureaux et positions illimités', 'Automatisations et action intelligente', 'iCloud, widgets, actions système et raccourcis globaux Mac'] },
       featureLabel: 'Fonction',
@@ -348,7 +354,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
         { feature: 'Action intelligente et automatisations', free: '–', pro: 'Inclus' }, { feature: 'Synchronisation iCloud facultative', free: '–', pro: 'Inclus' },
         { feature: 'Widgets, Live Activities et actions système', free: '–', pro: 'Inclus' }, { feature: 'Raccourcis globaux sur Mac', free: '–', pro: 'Inclus' },
       ],
-      note: '* Prix de base prévu en Allemagne. L’App Store fixe les prix dans les autres régions.', family: 'Le partage familial n’est pas prévu au lancement. L’accès à vie est un achat non consommable pour le même compte Apple.',
+      note: '* Prix dans l’App Store allemand. L’App Store fixe les prix dans les autres régions.', family: 'Le partage familial n’est pas pris en charge. L’accès à vie est un achat non consommable pour le même compte Apple.',
     },
     privacy: {
       eyebrow: 'Confidentiel par conception', title: 'Les données de votre bureau restent les vôtres.', text: 'DeskOrbit ne nécessite aucun compte, n’exploite aucun serveur produit et ne contient ni publicité, ni analyse tierce, ni suivi.',
@@ -372,12 +378,12 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
     footer: { product: 'Produit', privacy: 'Confidentialité', support: 'Assistance', legal: 'Fournisseur et titulaire des droits' },
   },
   es: {
-    meta: { title: 'DeskOrbit – Control inteligente de escritorio para dispositivos Apple', description: 'DeskOrbit controla con seguridad escritorios eléctricos regulables compatibles desde Mac, iPhone, iPad y Apple Watch. Próximamente en el App Store.' },
+    meta: { title: 'DeskOrbit – Control inteligente de escritorio para dispositivos Apple', description: 'DeskOrbit controla con seguridad escritorios eléctricos regulables compatibles desde Mac, iPhone, iPad y Apple Watch. Descarga gratuita en el App Store.' },
     nav: { features: 'Funciones', pricing: 'Gratis y Pro', support: 'Soporte', privacy: 'Privacidad' }, languageLabel: 'Elegir idioma', skipLabel: 'Saltar al contenido', homeLabel: 'Ir al inicio de hillger.net',
     hero: {
       eyebrow: 'Control inteligente de altura', title: 'Tu escritorio. En todos tus dispositivos Apple.',
       lead: 'Altura en directo, movimiento seguro y la posición adecuada para cada momento del día. DeskOrbit conecta escritorios eléctricos de altura regulable compatibles con Mac, iPhone, iPad y Apple Watch.',
-      comingSoon: 'Próximamente en el App Store', supportCta: 'Ver soporte', availability: 'Descarga gratuita prevista · Pro de por vida sin suscripción', devices: 'Para iPhone, iPad, Mac y Apple Watch',
+      storeCta: 'Descargar en el App Store', supportCta: 'Ver soporte', availability: 'Descarga gratuita · Pro de por vida sin suscripción', devices: 'Para iPhone, iPad, Mac y Apple Watch',
       imageAlt: { mac: 'Controles de DeskOrbit en Mac', iphone: 'Controles de DeskOrbit en iPhone', ipad: 'Controles de DeskOrbit en iPad', watch: 'Controles de DeskOrbit en Apple Watch' },
     },
     proof: ['Sin publicidad', 'Sin cuenta de DeskOrbit', 'Sin seguimiento', 'Sincronización opcional con iCloud'],
@@ -403,7 +409,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
       note: 'Nunca dejes desatendido un escritorio en movimiento.',
     },
     pricing: {
-      eyebrow: 'Un modelo sencillo', title: 'Empieza gratis. Compra Pro una vez.', intro: 'DeskOrbit está previsto como descarga gratuita. Mantén los controles básicos gratis y prueba una vez todas las funciones Pro durante 14 días.',
+      eyebrow: 'Un modelo sencillo', title: 'Empieza gratis. Compra Pro una vez.', intro: 'DeskOrbit se descarga gratis. Mantén los controles básicos gratis y prueba una vez todas las funciones Pro durante 14 días.',
       free: { name: 'Gratis', price: 'Gratis', items: ['Un escritorio', 'Dos posiciones con nombre', 'Altura en directo, controles mantenidos y Stop'] },
       pro: { name: 'DeskOrbit Pro de por vida', price: '14,99 €*', badge: 'Compra única · sin suscripción', items: ['Escritorios y posiciones ilimitados', 'Automatizaciones y acción inteligente', 'iCloud, widgets, acciones del sistema y atajos globales de Mac'] },
       featureLabel: 'Función',
@@ -412,7 +418,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
         { feature: 'Acción inteligente y automatizaciones', free: '–', pro: 'Incluido' }, { feature: 'Sincronización opcional con iCloud', free: '–', pro: 'Incluido' },
         { feature: 'Widgets, Live Activities y acciones del sistema', free: '–', pro: 'Incluido' }, { feature: 'Atajos globales en Mac', free: '–', pro: 'Incluido' },
       ],
-      note: '* Precio base previsto en Alemania. El App Store fija los precios en otras regiones.', family: 'No está previsto Compartir en familia en el lanzamiento. La compra de por vida no es consumible y corresponde a la misma cuenta de Apple.',
+      note: '* Precio en el App Store alemán. El App Store fija los precios en otras regiones.', family: 'Compartir en familia no está disponible. La compra de por vida no es consumible y corresponde a la misma cuenta de Apple.',
     },
     privacy: {
       eyebrow: 'Privado desde el diseño', title: 'Los datos de tu escritorio siguen siendo tuyos.', text: 'DeskOrbit no necesita cuenta, no opera un servidor propio y no incluye publicidad, analíticas de terceros ni seguimiento.',
@@ -436,12 +442,12 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
     footer: { product: 'Producto', privacy: 'Privacidad', support: 'Soporte', legal: 'Proveedor y titular de los derechos' },
   },
   it: {
-    meta: { title: 'DeskOrbit – Controllo smart della scrivania su dispositivi Apple', description: 'DeskOrbit controlla in sicurezza scrivanie elettriche regolabili compatibili da Mac, iPhone, iPad e Apple Watch. Prossimamente sull’App Store.' },
+    meta: { title: 'DeskOrbit – Controllo smart della scrivania su dispositivi Apple', description: 'DeskOrbit controlla in sicurezza scrivanie elettriche regolabili compatibili da Mac, iPhone, iPad e Apple Watch. Download gratuito sull’App Store.' },
     nav: { features: 'Funzioni', pricing: 'Free e Pro', support: 'Supporto', privacy: 'Privacy' }, languageLabel: 'Scegli la lingua', skipLabel: 'Vai al contenuto', homeLabel: 'Vai alla home di hillger.net',
     hero: {
       eyebrow: 'Controllo scrivania smart', title: 'La tua scrivania. Su tutti i tuoi dispositivi Apple.',
       lead: 'Altezza in tempo reale, movimento sicuro e la posizione giusta per ogni momento della giornata. DeskOrbit collega scrivanie elettriche regolabili compatibili a Mac, iPhone, iPad e Apple Watch.',
-      comingSoon: 'Prossimamente sull’App Store', supportCta: 'Vedi il supporto', availability: 'Download gratuito previsto · Pro a vita senza abbonamento', devices: 'Per iPhone, iPad, Mac e Apple Watch',
+      storeCta: 'Scarica dall’App Store', supportCta: 'Vedi il supporto', availability: 'Download gratuito · Pro a vita senza abbonamento', devices: 'Per iPhone, iPad, Mac e Apple Watch',
       imageAlt: { mac: 'Controlli DeskOrbit su Mac', iphone: 'Controlli DeskOrbit su iPhone', ipad: 'Controlli DeskOrbit su iPad', watch: 'Controlli DeskOrbit su Apple Watch' },
     },
     proof: ['Nessuna pubblicità', 'Nessun account DeskOrbit', 'Nessun tracciamento', 'Sincronizzazione iCloud opzionale'],
@@ -467,7 +473,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
       note: 'Non lasciare mai incustodita una scrivania in movimento.',
     },
     pricing: {
-      eyebrow: 'Un modello semplice', title: 'Inizia gratis. Acquista Pro una volta.', intro: 'DeskOrbit è previsto come download gratuito. Continua a usare gratis i controlli principali e prova una volta tutte le funzioni Pro per 14 giorni.',
+      eyebrow: 'Un modello semplice', title: 'Inizia gratis. Acquista Pro una volta.', intro: 'DeskOrbit si scarica gratis. Continua a usare gratis i controlli principali e prova una volta tutte le funzioni Pro per 14 giorni.',
       free: { name: 'Free', price: 'Gratis', items: ['Una scrivania', 'Due posizioni nominate', 'Altezza in tempo reale, controlli da tenere premuti e Stop'] },
       pro: { name: 'DeskOrbit Pro a vita', price: '14,99 €*', badge: 'Acquisto unico · nessun abbonamento', items: ['Scrivanie e posizioni illimitate', 'Automazioni e azione smart', 'iCloud, widget, azioni di sistema e scorciatoie globali Mac'] },
       featureLabel: 'Funzione',
@@ -476,7 +482,7 @@ export const deskOrbitProductCopy: Record<DeskOrbitLanguage, ProductCopy> = {
         { feature: 'Azione smart e automazioni', free: '–', pro: 'Inclusi' }, { feature: 'Sincronizzazione iCloud opzionale', free: '–', pro: 'Inclusa' },
         { feature: 'Widget, Live Activities e azioni di sistema', free: '–', pro: 'Inclusi' }, { feature: 'Scorciatoie globali su Mac', free: '–', pro: 'Incluse' },
       ],
-      note: '* Prezzo base previsto in Germania. L’App Store stabilisce i prezzi nelle altre regioni.', family: 'Condivisione in famiglia non è prevista al lancio. L’acquisto a vita è non consumabile per lo stesso Apple Account.',
+      note: '* Prezzo nell’App Store tedesco. L’App Store stabilisce i prezzi nelle altre regioni.', family: 'La funzione “In famiglia” non è supportata. L’acquisto a vita è non consumabile per lo stesso Apple Account.',
     },
     privacy: {
       eyebrow: 'Privacy fin dalla progettazione', title: 'I dati della tua scrivania restano tuoi.', text: 'DeskOrbit non richiede account, non gestisce un server del prodotto e non contiene pubblicità, analisi di terze parti o tracciamento.',

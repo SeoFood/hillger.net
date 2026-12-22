@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DeskOrbitLanguage } from '~/data/deskorbit'
-import { deskOrbitConfig, deskOrbitProductCopy, deskOrbitPath } from '~/data/deskorbit'
+import { deskOrbitAppStoreUrl, deskOrbitConfig, deskOrbitProductCopy, deskOrbitPath } from '~/data/deskorbit'
 
 const props = defineProps<{ language: DeskOrbitLanguage }>()
 const language = toRef(props, 'language')
@@ -31,22 +31,13 @@ useDeskOrbitHead(language, 'product', computed(() => copy.value.meta))
 
             <div class="do-hero__actions">
               <a
-                v-if="deskOrbitConfig.appStoreAvailable"
                 class="do-button do-button--primary"
-                :href="deskOrbitConfig.appStoreUrl"
+                :href="deskOrbitAppStoreUrl(language)"
                 rel="noopener noreferrer"
               >
-                {{ copy.hero.comingSoon }}
+                {{ copy.hero.storeCta }}
                 <Icon name="heroicons:arrow-up-right" aria-hidden="true" />
               </a>
-              <span
-                v-else
-                class="do-button do-button--primary do-button--disabled"
-                aria-disabled="true"
-                :data-future-app-store-url="deskOrbitConfig.appStoreUrl"
-              >
-                {{ copy.hero.comingSoon }}
-              </span>
               <a class="do-button do-button--secondary" href="#support">{{ copy.hero.supportCta }}</a>
             </div>
 
@@ -237,7 +228,7 @@ useDeskOrbitHead(language, 'product', computed(() => copy.value.meta))
       <section class="do-section do-compatibility">
         <div class="do-shell do-compatibility__grid">
           <div>
-            <p class="do-eyebrow">DeskOrbit 1.0</p>
+            <p class="do-eyebrow">DeskOrbit</p>
             <h2>{{ copy.compatibility.title }}</h2>
             <p>{{ copy.compatibility.text }}</p>
           </div>
