@@ -129,6 +129,7 @@ export default defineNuxtConfig({
     preset: 'vercel-static',
     prerender: {
       routes: [
+        '/sitemap_index.xml',
         '/deskorbit',
         '/deskorbit/privacy',
         '/deskorbit/en',
