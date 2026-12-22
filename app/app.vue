@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const route = useRoute()
-/** The app pages bring their own header. */
-const isAppPage = computed(() => /^\/(deskorbit|swipecoach)(\/|$)/.test(route.path))
+const isDeskOrbit = computed(() => route.path === '/deskorbit' || route.path.startsWith('/deskorbit/'))
 
 useHead({
   script: [
@@ -53,7 +52,7 @@ useHead({
 
 <template>
   <div class="min-h-screen flex flex-col">
-    <TheHeader v-if="!isAppPage" />
+    <TheHeader v-if="!isDeskOrbit" />
     <main class="flex-1">
       <NuxtPage />
     </main>

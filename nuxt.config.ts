@@ -32,7 +32,7 @@ export default defineNuxtConfig({
     url: 'https://www.hillger.net',
   },
 
-  css: ['~/assets/css/base.css', '~/assets/css/deskorbit.css', '~/assets/css/swipecoach.css'],
+  css: ['~/assets/css/base.css', '~/assets/css/deskorbit.css'],
 
   i18n: {
     locales: [
@@ -64,13 +64,6 @@ export default defineNuxtConfig({
         name: 'IBM Plex Sans',
         provider: 'google',
         weights: [400, 500, 600],
-      },
-      {
-        name: 'Nunito',
-        provider: 'google',
-        weights: ['400 900'],
-        styles: ['normal'],
-        preload: false,
       },
     ],
   },
@@ -140,16 +133,6 @@ export default defineNuxtConfig({
         '/deskorbit/es/privacy',
         '/deskorbit/it',
         '/deskorbit/it/privacy',
-        '/swipecoach',
-        '/swipecoach/privacy',
-        '/swipecoach/en',
-        '/swipecoach/en/privacy',
-        '/swipecoach/fr',
-        '/swipecoach/fr/privacy',
-        '/swipecoach/es',
-        '/swipecoach/es/privacy',
-        '/swipecoach/it',
-        '/swipecoach/it/privacy',
       ],
     },
   },
