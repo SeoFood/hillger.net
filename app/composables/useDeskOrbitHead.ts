@@ -1,5 +1,5 @@
 import type { DeskOrbitLanguage, DeskOrbitPage } from '~/data/deskorbit'
-import { deskOrbitConfig, deskOrbitLanguages, deskOrbitPath } from '~/data/deskorbit'
+import { deskOrbitAppStoreUrl, deskOrbitConfig, deskOrbitLanguages, deskOrbitPath } from '~/data/deskorbit'
 
 export function useDeskOrbitHead(
   language: Ref<DeskOrbitLanguage> | ComputedRef<DeskOrbitLanguage>,
@@ -51,6 +51,8 @@ export function useDeskOrbitHead(
             operatingSystem: 'iOS 18+, iPadOS 18+, macOS 14+, watchOS 11+',
             description: meta.value.description,
             url: canonicalUrl.value,
+            downloadUrl: deskOrbitAppStoreUrl(language.value),
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
             author: { '@type': 'Person', name: deskOrbitConfig.owner },
             copyrightHolder: { '@type': 'Person', name: deskOrbitConfig.owner },
             inLanguage: deskOrbitLanguages.map(item => item.locale),
