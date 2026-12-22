@@ -8,11 +8,11 @@ const HEIGHT = 630
 
 // Load fonts
 const jetbrainsMono = readFileSync(
-  join(import.meta.dir, '../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff')
-).buffer
+  join(import.meta.dirname, '../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff')
+)
 const ibmPlexSans = readFileSync(
-  join(import.meta.dir, '../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff')
-).buffer
+  join(import.meta.dirname, '../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff')
+)
 
 async function generateOgImage() {
   const svg = await satori(
@@ -132,7 +132,7 @@ async function generateOgImage() {
   const pngData = resvg.render()
   const pngBuffer = pngData.asPng()
 
-  writeFileSync(join(import.meta.dir, '../public/og-image.png'), pngBuffer)
+  writeFileSync(join(import.meta.dirname, '../public/og-image.png'), pngBuffer)
   console.log('OG image generated: public/og-image.png')
 }
 
