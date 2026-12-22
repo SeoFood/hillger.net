@@ -1,0 +1,452 @@
+.swipecoach-page {
+  --sc-petrol: #007a91;
+  --sc-deep: #00485a;
+  --sc-ink: #0b2b33;
+  --sc-orange: #ff7a28;
+  --sc-honey: #ffd678;
+  --sc-cream: #fff6e6;
+  --sc-mist: #d9eef1;
+  min-height: 100vh;
+  overflow: clip;
+  color: var(--sc-ink);
+  background: var(--sc-cream);
+  font-family: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color-scheme: light;
+}
+
+.swipecoach-page *,
+.swipecoach-page *::before,
+.swipecoach-page *::after {
+  box-sizing: border-box;
+}
+
+.swipecoach-page h1,
+.swipecoach-page h2,
+.swipecoach-page h3 {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 900;
+  letter-spacing: -0.028em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.swipecoach-page p {
+  max-width: none;
+  margin: 0;
+  color: inherit;
+}
+
+.swipecoach-page a,
+.swipecoach-page a:hover {
+  color: inherit;
+}
+
+.swipecoach-page :focus-visible {
+  outline: 4px solid var(--sc-orange);
+  outline-offset: 4px;
+  border-radius: 0.4rem;
+}
+
+.sc-shell {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.sc-text {
+  max-width: 46rem;
+}
+
+.sc-skip {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--sc-honey);
+  font-weight: 800;
+  transform: translateY(-200%);
+}
+
+.sc-skip:focus {
+  transform: none;
+}
+
+.sc-header {
+  position: relative;
+  z-index: 2;
+  color: var(--sc-cream);
+  background: var(--sc-petrol);
+}
+
+.sc-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding-block: 1rem;
+}
+
+.sc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: auto;
+  font-size: 1.375rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.sc-brand img {
+  border-radius: 0.65rem;
+  box-shadow: 0 0 0 2px var(--sc-cream);
+}
+
+.sc-nav,
+.sc-languages {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.sc-nav a,
+.sc-languages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.6rem;
+  border-radius: 0.8rem;
+}
+
+.sc-nav a:hover,
+.sc-languages a:hover {
+  background: rgba(255, 246, 230, 0.16);
+}
+
+.sc-nav a[aria-current],
+.sc-languages a[aria-current] {
+  color: var(--sc-ink);
+  background: var(--sc-honey);
+}
+
+.sc-hero {
+  position: relative;
+  color: var(--sc-cream);
+  background: var(--sc-petrol);
+}
+
+.sc-hero__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-hero__line path {
+  fill: none;
+  stroke: var(--sc-orange);
+  stroke-width: 52;
+  stroke-linecap: round;
+}
+
+.sc-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 2.5rem 4.5rem;
+}
+
+.swipecoach-page .sc-hero h1 {
+  font-size: clamp(3.25rem, 8.2vw, 6.75rem);
+  line-height: 1;
+}
+
+.sc-hero h1 em {
+  color: var(--sc-honey);
+  font-style: normal;
+}
+
+.swipecoach-page .sc-hero__lead {
+  max-width: 34rem;
+  margin: 1.75rem 0 2rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.swipecoach-page .sc-hero__facts {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.sc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.6rem;
+  border-radius: 1.4rem;
+  color: var(--sc-ink);
+  background: var(--sc-honey);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.swipecoach-page a.sc-button:hover {
+  color: var(--sc-ink);
+  background: var(--sc-cream);
+}
+
+.sc-phone {
+  width: min(100%, 21rem);
+  margin: 0 auto;
+  padding: 0.65rem;
+  border-radius: 3.4rem;
+  background: #0b0d0e;
+  box-shadow: 0 0 0 2px #3a4246, 0 2rem 4rem rgba(4, 30, 38, 0.35);
+}
+
+.sc-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2.8rem;
+}
+
+.sc-section {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.swipecoach-page .sc-section h2 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.sc-section--honey {
+  background: var(--sc-honey);
+}
+
+.sc-section--mist {
+  background: var(--sc-mist);
+}
+
+.sc-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The lower part of the app: the word and the keyboard. */
+.sc-phone--cropped {
+  height: 34rem;
+  margin: 0;
+  padding-top: 0;
+  overflow: hidden;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: 0 1.2rem 2.4rem rgba(4, 30, 38, 0.2);
+}
+
+.sc-phone--cropped img {
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.swipecoach-page .sc-steps h3,
+.swipecoach-page .sc-support h3,
+.swipecoach-page .sc-contact h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.sc-steps h3 {
+  margin-top: 1.5rem !important;
+}
+
+.sc-steps p,
+.sc-support article p,
+.sc-contact p {
+  margin-top: 0.5rem !important;
+}
+
+.sc-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 3.5rem;
+  margin: 2.5rem 0 0;
+}
+
+.sc-facts dt {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.sc-facts dd {
+  margin: 0.35rem 0 0;
+}
+
+.sc-keyboard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 2.5rem;
+}
+
+.sc-keyboard img {
+  border-radius: 1.75rem;
+}
+
+.sc-keyboard > div {
+  max-width: 44rem;
+}
+
+.sc-keyboard p {
+  margin-top: 1.1rem !important;
+}
+
+.sc-link {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding-block: 0.35rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--sc-orange);
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.28em;
+}
+
+.sc-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.sc-support {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2.5rem 4rem;
+}
+
+.sc-support article + article {
+  margin-top: 2.25rem;
+}
+
+.sc-contact {
+  margin-top: 3rem;
+  padding: 1.75rem 2rem;
+  border-radius: 1.75rem;
+  background: var(--sc-mist);
+}
+
+.sc-hero--text .sc-text {
+  padding-block: 2rem 4rem;
+}
+
+.swipecoach-page .sc-hero--text h1 {
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+}
+
+.sc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.swipecoach-page .sc-policy h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.sc-policy article + article {
+  margin-top: 2.75rem;
+}
+
+.sc-policy p {
+  margin-top: 0.8rem !important;
+}
+
+.sc-footer {
+  padding-block: 3rem;
+  color: var(--sc-cream);
+  background: var(--sc-deep);
+}
+
+.sc-footer__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+}
+
+.sc-footer__grid > * {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.sc-footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 860px) {
+  .sc-hero__grid,
+  .sc-steps,
+  .sc-support {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-steps {
+    gap: 3.5rem;
+  }
+
+  .sc-hero__grid {
+    padding-top: 1.5rem;
+  }
+
+  /* Behind the phone only, below the text. */
+  .sc-hero__line {
+    top: auto;
+    height: 32rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sc-facts,
+  .sc-keyboard {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-keyboard img {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 1.2rem;
+  }
+
+  .sc-brand {
+    font-size: 1.25rem;
+  }
+
+  .sc-languages {
+    width: 100%;
+    order: 3;
+    margin-inline: -0.6rem;
+  }
+}
